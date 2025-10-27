@@ -1,23 +1,155 @@
 # Air Defense Turret System - AI Component
 
-## 🚀 Quick Start
+An AI-powered turret system for TUBITAK competition that detects, tracks, and targets objects using YOLOv8 and ESP32 hardware.
 
+---
+
+## ⚡ Super Quick Test (60 seconds)
+
+Just want to see if it works? Check **[QUICK_TEST.md](QUICK_TEST.md)** for a 60-second test!
+
+---
+
+## 🚀 Quick Start for New Users
+
+### 1. Clone the Repository
 ```bash
-# 1. Install dependencies
+git clone https://github.com/Miraakbutnotded/TUBITAK.git
+cd TUBITAK
+```
+
+### 2. Set Up Python Environment
+
+**Option A: Using Virtual Environment (Recommended)**
+```bash
+# Create virtual environment
+python -m venv venv
+
+# Activate it
+# On Windows:
+venv\Scripts\activate
+# On Linux/Mac:
+source venv/bin/activate
+
+# Install dependencies
 pip install -r requirements.txt
+```
 
-# 2. Download YOLO model (will download automatically on first run)
-# Or manually download from: https://github.com/ultralytics/assets/releases/download/v0.0.0/yolov8n.pt
+**Option B: System-Wide Installation**
+```bash
+pip install -r requirements.txt
+```
 
-# 3. Configure settings (optional)
-# Edit config.py to adjust camera, detection, and hardware settings
+### 3. Configure the System
 
-# 4. Test the system
+Create your own `config.py` from the sample:
+```bash
+cp config.sample.js config.py  # If sample exists
+# Or edit config.py directly
+```
+
+**Key settings to check:**
+- `CAMERA_INDEX`: Try 0, 1, or 2 if camera doesn't work
+- `SERIAL_PORT`: Change to your ESP32 port (optional for testing)
+- `TARGET_CLASSES`: Leave empty `[]` to detect all objects
+
+### 4. Test the System (Step by Step)
+
+**Step 1: Test Camera**
+```bash
+python test_camera.py
+```
+✅ **Expected:** Camera feed opens showing live video with FPS counter  
+❌ **If failed:** Try different CAMERA_INDEX values in config.py (0, 1, 2)
+
+**Step 2: Test All Components**
+```bash
 python test_system.py
+```
+✅ **Expected:** All 6 tests pass with green checkmarks ✓  
+❌ **If failed:** Check error messages, ensure all packages installed
 
-# 5. Run the main program
+**Step 3: Test Detection Only**
+```bash
+python test_detector.py
+```
+✅ **Expected:** Camera opens with bounding boxes around detected objects  
+📝 **Note:** YOLO model (~6MB) downloads automatically on first run
+
+**Step 4: Run Full System (Without Hardware)**
+```bash
 python main.py
 ```
+✅ **Expected:** 
+- Live camera feed with detections
+- Tracked objects with trails
+- Target selection (red crosshair on highest threat)
+- Angle calculations displayed on screen
+
+**Keyboard Controls:**
+- `q`: Quit the program
+- `e`: Emergency stop (disables firing)
+- `f`: Manual fire command
+- `a`: Arm/disarm system
+- `d`: Toggle debug visualization
+
+### 5. Connect Hardware (Optional)
+
+If you have ESP32 hardware:
+
+1. **Upload ESP32 Code** (see `ESP32_SETUP.md`)
+2. **Connect ESP32 via USB**
+3. **Update config.py** with correct serial port:
+   - Windows: `COM3`, `COM4`, etc.
+   - Linux: `/dev/ttyUSB0`
+4. **Run system:** `python main.py`
+
+✅ **Expected:** Servos move to track detected targets  
+⚠️ **Note:** System runs in simulation mode if hardware not connected
+
+## 📋 What Each Test Does
+
+| Test File | Purpose | What You'll See |
+|-----------|---------|-----------------|
+| `test_camera.py` | Verify camera works | Live video feed with FPS |
+| `test_system.py` | Test all components | 6 green checkmarks if all working |
+| `test_detector.py` | Test object detection | Bounding boxes around detected objects |
+| `main.py` | Full system integration | Complete tracking and targeting system |
+
+## ⚠️ Troubleshooting
+
+**"Camera not found" or blank screen:**
+```bash
+# Try different camera indices
+# Edit config.py: CAMERA_INDEX = 1  # or 2, 3...
+```
+
+**"No module named 'cv2'" or similar:**
+```bash
+# Reinstall dependencies
+pip install --upgrade -r requirements.txt
+```
+
+**"Serial port not found" (when hardware connected):**
+- Windows: Check Device Manager for COM port number
+- Linux: Run `ls /dev/ttyUSB*` or `ls /dev/ttyACM*`
+- Update `SERIAL_PORT` in config.py
+
+**"No detections" or poor detection:**
+- Ensure good lighting
+- Try detecting common objects first (person, cup, phone)
+- Adjust `CONFIDENCE_THRESHOLD` in config.py (try 0.3 for more detections)
+
+**Low FPS (<10 fps):**
+- Reduce resolution in config.py: `FRAME_WIDTH = 640`
+- Close other programs using camera/CPU
+
+## 📚 Documentation
+
+- **`TESTING_GUIDE.md`** - Detailed testing procedures
+- **`ESP32_SETUP.md`** - Hardware setup instructions
+- **`BALLOON_DETECTION.md`** - Guide for detecting balloons specifically
+- **`IMPLEMENTATION_SUMMARY.md`** - Technical details of all modules
 
 **⚠️ Note:** Hardware connection is optional. The system will run in simulation mode if ESP32 is not connected.
 
