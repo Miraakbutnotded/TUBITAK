@@ -22,7 +22,7 @@ pip install opencv-python ultralytics pyserial numpy
 python test_system.py
 ```
 
-**✅ Expected Output:**
+**[YES] Expected Output:**
 ```
 Testing Air Defense Turret System Components
 ============================================
@@ -37,7 +37,7 @@ Testing Air Defense Turret System Components
 All tests passed! ✓
 ```
 
-If you see this, **the system works!** 🎉
+If you see this, **the system works!**
 
 ## 2-Minute Camera Test
 
@@ -46,8 +46,8 @@ If you see this, **the system works!** 🎉
 python test_camera.py
 ```
 
-**✅ Expected:** Window opens showing your webcam feed with FPS counter  
-**❌ If black screen:** Edit `config.py`, change `CAMERA_INDEX = 0` to `1` or `2`
+**[YES] Expected:** Window opens showing your webcam feed with FPS counter  
+**[NO] If black screen:** Edit `config.py`, change `CAMERA_INDEX = 0` to `1` or `2`
 
 Press `q` to quit.
 
@@ -58,7 +58,7 @@ Press `q` to quit.
 python main.py
 ```
 
-**✅ Expected:**
+**[YES] Expected:**
 - Camera feed with bounding boxes around objects
 - Green trails behind moving objects
 - Red crosshair on highest priority target
@@ -146,13 +146,13 @@ TUBITAK/
 
 ## Success Criteria
 
-✅ **Basic Success:** All tests pass in `test_system.py`  
-✅ **Camera Success:** `test_camera.py` shows live video  
-✅ **Detection Success:** `main.py` draws boxes around objects  
-✅ **Tracking Success:** `main.py` shows trails behind moving objects  
-✅ **Targeting Success:** `main.py` puts red crosshair on priority target  
+[YES] **Basic Success:** All tests pass in `test_system.py`  
+[YES] **Camera Success:** `test_camera.py` shows live video  
+[YES] **Detection Success:** `main.py` draws boxes around objects  
+[YES] **Tracking Success:** `main.py` shows trails behind moving objects  
+[YES] **Targeting Success:** `main.py` puts red crosshair on priority target  
 
-If you achieve all 5, the system is **fully functional** without hardware! 🚀
+If you achieve all 5, the system is **fully functional** without hardware!
 
 ---
 
@@ -161,4 +161,4 @@ If you achieve all 5, the system is **fully functional** without hardware! 🚀
 - Basic test: 30 seconds
 - Camera test: 1 minute
 - Full test: 2 minutes
-- **Total: ~5 minutes** ⏱️
+- **Total: ~5 minutes**

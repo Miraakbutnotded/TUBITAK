@@ -236,7 +236,7 @@ def fire():
 
 ## Power Considerations
 
-⚠️ **IMPORTANT**: ESP32 GPIO pins output 3.3V, not 5V like Arduino!
+[WARNING] **IMPORTANT**: ESP32 GPIO pins output 3.3V, not 5V like Arduino!
 
 - Most servos work with 3.3V logic signals
 - If servos don't respond, use a level shifter to convert 3.3V → 5V
@@ -255,8 +255,8 @@ def fire():
 
 ## Next Steps
 
-1. ✅ Update `config.py` with correct COM port and baud rate (115200)
-2. ✅ Upload ESP32 code to your board
-3. ✅ Test servo movement with simple Python script
-4. ✅ Integrate with main turret system
+1. [YES] Update `config.py` with correct COM port and baud rate (115200)
+2. [YES] Upload ESP32 code to your board
+3. [YES] Test servo movement with simple Python script
+4. [YES] Integrate with main turret system
 5. [ ] Optional: Implement WiFi control for wireless operation

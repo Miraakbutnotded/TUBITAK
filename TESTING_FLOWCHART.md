@@ -116,7 +116,7 @@ START: Just Cloned the Repo
       │                   │
       v                   v
 ┌──────────────────────────────┐
-│ Ready for Competition! 🎯    │
+│ Ready for Competition!       │
 └──────────────────────────────┘
 ```
 
@@ -124,23 +124,23 @@ START: Just Cloned the Repo
 
 **Question: "Does my camera work?"**
 → Run `test_camera.py`
-  - See video? ✅ Camera works
-  - Black screen? ❌ Change CAMERA_INDEX in config.py
+  - See video? YES Camera works
+  - Black screen? NO Change CAMERA_INDEX in config.py
 
 **Question: "Are all components installed?"**
 → Run `test_system.py`
-  - 6 green checkmarks? ✅ Everything installed
-  - Red X marks? ❌ Check error message, reinstall packages
+  - 6 green checkmarks? YES Everything installed
+  - Red X marks? NO Check error message, reinstall packages
 
 **Question: "Is YOLO detecting objects?"**
 → Run `test_detector.py`
-  - Boxes around objects? ✅ Detection works
-  - No boxes? ❌ Hold object closer, improve lighting
+  - Boxes around objects? YES Detection works
+  - No boxes? NO Hold object closer, improve lighting
 
 **Question: "Does the full system work?"**
 → Run `main.py`
-  - See tracked objects with trails? ✅ System works
-  - Crashes or errors? ❌ Check terminal for error message
+  - See tracked objects with trails? YES System works
+  - Crashes or errors? NO Check terminal for error message
 
 **Question: "Do I need ESP32 to test?"**
 → NO! System runs in simulation mode without hardware
@@ -246,4 +246,4 @@ FPS: 22.8
 
 ---
 
-**Bottom Line:** If `test_system.py` passes, the system works! Everything else is just seeing it in action. 🚀
+**Bottom Line:** If `test_system.py` passes, the system works! Everything else is just seeing it in action.

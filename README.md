@@ -4,13 +4,13 @@ An AI-powered turret system for TUBITAK competition that detects, tracks, and ta
 
 ---
 
-## ⚡ Super Quick Test (60 seconds)
+## Super Quick Test (60 seconds)
 
 Just want to see if it works? Check **[QUICK_TEST.md](QUICK_TEST.md)** for a 60-second test!
 
 ---
 
-## 🚀 Quick Start for New Users
+## Quick Start for New Users
 
 ### 1. Clone the Repository
 ```bash
@@ -59,28 +59,28 @@ cp config.sample.js config.py  # If sample exists
 ```bash
 python test_camera.py
 ```
-✅ **Expected:** Camera feed opens showing live video with FPS counter  
-❌ **If failed:** Try different CAMERA_INDEX values in config.py (0, 1, 2)
+[YES] **Expected:** Camera feed opens showing live video with FPS counter  
+[NO] **If failed:** Try different CAMERA_INDEX values in config.py (0, 1, 2)
 
 **Step 2: Test All Components**
 ```bash
 python test_system.py
 ```
-✅ **Expected:** All 6 tests pass with green checkmarks ✓  
-❌ **If failed:** Check error messages, ensure all packages installed
+[YES] **Expected:** All 6 tests pass with green checkmarks ✓  
+[NO] **If failed:** Check error messages, ensure all packages installed
 
 **Step 3: Test Detection Only**
 ```bash
 python test_detector.py
 ```
-✅ **Expected:** Camera opens with bounding boxes around detected objects  
-📝 **Note:** YOLO model (~6MB) downloads automatically on first run
+[YES] **Expected:** Camera opens with bounding boxes around detected objects  
+NOTE: **Note:** YOLO model (~6MB) downloads automatically on first run
 
 **Step 4: Run Full System (Without Hardware)**
 ```bash
 python main.py
 ```
-✅ **Expected:** 
+[YES] **Expected:** 
 - Live camera feed with detections
 - Tracked objects with trails
 - Target selection (red crosshair on highest threat)
@@ -104,10 +104,10 @@ If you have ESP32 hardware:
    - Linux: `/dev/ttyUSB0`
 4. **Run system:** `python main.py`
 
-✅ **Expected:** Servos move to track detected targets  
-⚠️ **Note:** System runs in simulation mode if hardware not connected
+[YES] **Expected:** Servos move to track detected targets  
+[WARNING] **Note:** System runs in simulation mode if hardware not connected
 
-## 📋 What Each Test Does
+## What Each Test Does
 
 | Test File | Purpose | What You'll See |
 |-----------|---------|-----------------|
@@ -116,7 +116,7 @@ If you have ESP32 hardware:
 | `test_detector.py` | Test object detection | Bounding boxes around detected objects |
 | `main.py` | Full system integration | Complete tracking and targeting system |
 
-## ⚠️ Troubleshooting
+## Troubleshooting
 
 **"Camera not found" or blank screen:**
 ```bash
@@ -144,14 +144,14 @@ pip install --upgrade -r requirements.txt
 - Reduce resolution in config.py: `FRAME_WIDTH = 640`
 - Close other programs using camera/CPU
 
-## 📚 Documentation
+## Documentation
 
 - **`TESTING_GUIDE.md`** - Detailed testing procedures
 - **`ESP32_SETUP.md`** - Hardware setup instructions
 - **`BALLOON_DETECTION.md`** - Guide for detecting balloons specifically
 - **`IMPLEMENTATION_SUMMARY.md`** - Technical details of all modules
 
-**⚠️ Note:** Hardware connection is optional. The system will run in simulation mode if ESP32 is not connected.
+**[WARNING] Note:** Hardware connection is optional. The system will run in simulation mode if ESP32 is not connected.
 
 ## Project Structure
 
@@ -173,12 +173,12 @@ TUBITAK/
 
 Follow these steps in order:
 
-### ✅ STEP 1: Environment Setup
+### STEP 1: Environment Setup
 - [x] Create virtual environment
 - [x] Install dependencies: `pip install -r requirements.txt`
 - [ ] Test camera: Run simple OpenCV camera test
 
-### ✅ STEP 2: Object Detection (`detector.py`)
+### STEP 2: Object Detection (`detector.py`)
 **Status: COMPLETE**
 - [x] Load YOLO model in `__init__`
 - [x] Run inference in `detect()` method
@@ -188,7 +188,7 @@ Follow these steps in order:
 
 **Test:** Display camera feed with bounding boxes around detected objects
 
-### ✅ STEP 3: Target Tracking (`tracker.py`)
+### STEP 3: Target Tracking (`tracker.py`)
 **Status: COMPLETE**
 - [x] Create data structures for storing tracks
 - [x] Match detections to existing tracks (distance-based)
@@ -198,7 +198,7 @@ Follow these steps in order:
 
 **Test:** Track a moving object and display its trail
 
-### ✅ STEP 4: Threat Analysis (`threat_analyzer.py`)
+### STEP 4: Threat Analysis (`threat_analyzer.py`)
 **Status: COMPLETE**
 - [x] Calculate distance score (closer = higher)
 - [x] Calculate speed score (faster = higher)
@@ -208,7 +208,7 @@ Follow these steps in order:
 
 **Test:** Move multiple objects and verify correct target selection
 
-### ✅ STEP 5: Aiming System (`aiming.py`)
+### STEP 5: Aiming System (`aiming.py`)
 **Status: COMPLETE**
 - [x] Convert pixel coordinates to angles using FOV
 - [x] Calculate lead angle based on velocity
@@ -218,7 +218,7 @@ Follow these steps in order:
 
 **Test:** Print calculated angles, verify they change correctly with target movement
 
-### ✅ STEP 6: Hardware Integration (`turret_controller.py`)
+### STEP 6: Hardware Integration (`turret_controller.py`)
 **Status: COMPLETE**
 - [x] Open serial connection to ESP32
 - [x] Format angle commands
@@ -235,7 +235,7 @@ Follow these steps in order:
 
 **Test:** Connect to hardware, verify servos move to commanded angles
 
-### ✅ STEP 7: Main Integration (`main.py`)
+### STEP 7: Main Integration (`main.py`)
 **Status: COMPLETE**
 - [x] Initialize all modules
 - [x] Start camera capture
@@ -246,7 +246,7 @@ Follow these steps in order:
 
 **Test:** Full system test with all components
 
-### 🧪 STEP 8: Testing & Calibration
+### STEP 8: Testing & Calibration
 - [ ] Test with various targets
 - [ ] Calibrate FOV and servo angles
 - [ ] Tune threat weights

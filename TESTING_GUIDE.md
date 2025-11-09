@@ -1,4 +1,4 @@
-# 🧪 Testing Guide - Step by Step
+#  Testing Guide - Step by Step
 
 ## Quick Start Testing (3 Steps)
 
@@ -454,4 +454,4 @@ With ESP32 connected:
 - Full system test: 5-10 minutes
 - ESP32 integration: 15-30 minutes
 
-**Good luck with testing! 🚀**
+**Good luck with testing! **

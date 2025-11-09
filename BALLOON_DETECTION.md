@@ -1,6 +1,6 @@
 # 🎈 Balloon Detection Guide
 
-## Current Status: ⚠️ Limited Detection
+## Current Status: [WARNING] Limited Detection
 
 ### The Reality
 Standard YOLOv8 (trained on COCO dataset) **does NOT** have a "balloon" class.
@@ -24,7 +24,7 @@ This means the system will detect **all 80 COCO objects**, including:
 - stop sign
 - parking meter
 - bench
-- bird ✅
+- bird [YES]
 - cat
 - dog
 - horse
@@ -42,8 +42,8 @@ This means the system will detect **all 80 COCO objects**, including:
 - frisbee (might detect balloons)
 - skis
 - snowboard
-- sports ball ✅ (might detect round balloons)
-- kite ✅ (might detect flying balloons)
+- sports ball [YES] (might detect round balloons)
+- kite [YES] (might detect flying balloons)
 - baseball bat
 - baseball glove
 - skateboard
@@ -93,7 +93,7 @@ This means the system will detect **all 80 COCO objects**, including:
 
 ---
 
-## 🧪 Test With Balloons
+##  Test With Balloons
 
 ### Option 1: Test Detection Now (Quick)
 
@@ -102,31 +102,31 @@ python.exe main.py
 ```
 
 **Hold a balloon in front of camera and see what it detects as:**
-- ✅ "sports ball" (if round)
-- ✅ "kite" (if flying/moving)
-- ✅ "frisbee" (sometimes)
-- ✅ "bird" (if moving fast)
-- ❌ Might not detect at all
+- [YES] "sports ball" (if round)
+- [YES] "kite" (if flying/moving)
+- [YES] "frisbee" (sometimes)
+- [YES] "bird" (if moving fast)
+- [NO] Might not detect at all
 
 **Then you'll know which class name balloons appear as!**
 
 ---
 
-## 🎯 Solutions for Better Balloon Detection
+##  Solutions for Better Balloon Detection
 
 ### Solution 1: Accept Any Detection (Current Setup)
 
 **Already done!** Config is set to detect all objects.
 
 **Pros:**
-- ✅ Works right now
-- ✅ No training needed
-- ✅ Might catch balloons as similar objects
+- [YES] Works right now
+- [YES] No training needed
+- [YES] Might catch balloons as similar objects
 
 **Cons:**
-- ❌ Will also detect people, cars, etc.
-- ❌ Unreliable - might miss balloons
-- ❌ False positives
+- [NO] Will also detect people, cars, etc.
+- [NO] Unreliable - might miss balloons
+- [NO] False positives
 
 ---
 
@@ -143,13 +143,13 @@ TARGET_CLASSES = ['bird', 'kite', 'sports ball', 'frisbee', 'airplane']
 ```
 
 **Pros:**
-- ✅ Quick fix
-- ✅ Reduces false positives
-- ✅ Works for testing
+- [YES] Quick fix
+- [YES] Reduces false positives
+- [YES] Works for testing
 
 **Cons:**
-- ❌ Still unreliable
-- ❌ Depends on balloon appearance
+- [NO] Still unreliable
+- [NO] Depends on balloon appearance
 
 ---
 
@@ -209,19 +209,19 @@ TARGET_CLASSES = ['balloon', 'drone']    # Your custom classes
 **Total: 1-2 days of work**
 
 **Pros:**
-- ✅ **Accurate balloon detection** (>95%)
-- ✅ Detects specific balloon types
-- ✅ Professional solution
-- ✅ Works reliably in competition
+- [YES] **Accurate balloon detection** (>95%)
+- [YES] Detects specific balloon types
+- [YES] Professional solution
+- [YES] Works reliably in competition
 
 **Cons:**
-- ❌ Requires time investment
-- ❌ Needs labeled training data
-- ❌ Requires GPU for training (can use Google Colab free)
+- [NO] Requires time investment
+- [NO] Needs labeled training data
+- [NO] Requires GPU for training (can use Google Colab free)
 
 ---
 
-## 🚀 Recommended Approach
+##  Recommended Approach
 
 ### Phase 1: Testing (Now - 1 Week)
 ```python
@@ -252,7 +252,7 @@ TARGET_CLASSES = ['balloon']
 
 ---
 
-## 🧪 Quick Test Script
+##  Quick Test Script
 
 Want to see what YOLO detects your balloon as?
 
@@ -268,7 +268,7 @@ Then:
 
 ---
 
-## 💡 Pro Tips
+##  Pro Tips
 
 ### For Testing
 - **Inflate balloon fully** (easier to detect)
@@ -303,7 +303,7 @@ Then:
 
 ---
 
-## 🎯 Decision Tree
+##  Decision Tree
 
 ```
 Do you have time before competition?
@@ -320,7 +320,7 @@ Do you have time before competition?
 
 ---
 
-## ✅ Action Items
+## [YES] Action Items
 
 **Right Now:**
 - [ ] Run `python.exe main.py`
