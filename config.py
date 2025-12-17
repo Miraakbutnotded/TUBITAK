@@ -10,10 +10,10 @@ FRAME_HEIGHT = 480
 FPS = 30
 
 # ==================== DETECTION SETTINGS ====================
-YOLO_MODEL_PATH = 'yolov8n.pt'  # Path to YOLO model
-CONFIDENCE_THRESHOLD = 0.5  # Minimum confidence for valid detection
-# Balloons aren't in COCO dataset but might be detected as similar objects
-TARGET_CLASSES = []  # Empty list = detect ALL objects (recommended for balloons)
+YOLO_MODEL_PATH = 'color_balloon_model.pt'  # Path to custom blue/red balloon model
+CONFIDENCE_THRESHOLD = 0.3  # Minimum confidence for valid detection (lower for red balloons)
+# Separate blue and red balloons for color-based threat prioritization
+TARGET_CLASSES = ['blue_balloon', 'red_balloon']  # Detect by color
 # Or specify: ['drone', 'bird', 'airplane', 'kite', 'sports ball', 'frisbee', 'person']
 
 # ==================== TRACKING SETTINGS ====================

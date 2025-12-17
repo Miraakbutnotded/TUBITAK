@@ -1,0 +1,9 @@
+# Balloon detection dataset
+path: C:/Users/plaoz/Desktop/PROJECTS/TUBITAK/balloon_training
+train: images/train
+val: images/val
+
+# Classes
+names:
+  0: blue_balloon
+  1: red_balloon
